@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo List - Sort bilan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 30px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #fff;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .done {
+      text-decoration: line-through;
+      color: gray;
+    }
+    .delete {
+      background: crimson;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      padding: 5px 8px;
+    }
+    .sort-btns {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+    <a href="index.html">==></a>
+
+  <h2> Todo List (Sort bilan)</h2>
+  <input type="text" id="taskInput" placeholder="Vazifa kiriting..." />
+  <button id="addBtn">Qo‘shish</button>
+
+  <div class="sort-btns">
+    <button id="sortAsc">A → Z</button>
+    <button id="sortDesc">Z → A</button>
+  </div>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    const input = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const list = document.getElementById("taskList");
+   
+
+   
+    const addTask = function() {
+      const text = input.value.trim();
+      if (text === "") {
+        alert("Iltimos, vazifa kiriting!");
+        return;
+        
+      }
+
+      const li = document.createElement("li");
+      li.textContent = text;
+
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "X";
+      delBtn.className = "delete";
+
+      delBtn.onclick = function() {
+        li.remove();
+      };
+
+      li.onclick = function() {
+        li.classList.toggle("done");
+      };
+
+      li.appendChild(delBtn);
+      list.appendChild(li);
+      input.value = "";
+    };
+
+    addBtn.onclick = addTask;
+
+    input.onkeypress = function(e) {
+      if (e.key === "Enter") {
+        addTask();
+      }
+    };
+
+    
+    const sortAsc = document.getElementById("sortAsc");
+    const sortDesc = document.getElementById("sortDesc");
+
+    const sortTasks = function(order) {
+      const items = Array.from(list.children);
+      const sorted = items.sort((a, b) => {
+        const textA = a.firstChild.textContent.toLowerCase();
+        const textB = b.firstChild.textContent.toLowerCase();
+        if (order === "asc") return textA.localeCompare(textB);
+        else return textB.localeCompare(textA);
+      });
+      list.innerHTML = "";
+      sorted.forEach(item => list.appendChild(item));
+    };
+
+    sortAsc.onclick = function() { sortTasks("asc"); };
+    sortDesc.onclick = function() { sortTasks("desc"); };
+  </script>
+</body>
+</html>
